@@ -15,7 +15,7 @@ const AvatarPicker = ({ value, onChange }) => {
       />
       <button
         type="button"
-        className="text-sm text-blue-400 underline mt-2"
+        className="movie-link mt-2"
         onClick={() => setOpen(true)}
       >
         Change
@@ -32,7 +32,7 @@ const AvatarPicker = ({ value, onChange }) => {
                 setOpen(false);
               }}
               className={`w-16 h-16 rounded-full cursor-pointer border ${
-                value === opt ? 'border-blue-500' : 'border-transparent'
+                value === opt ? 'border-purple-400' : 'border-transparent'
               }`}
             />
           ))}

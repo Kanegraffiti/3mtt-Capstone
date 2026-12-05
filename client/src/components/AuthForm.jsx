@@ -51,8 +51,8 @@ export default function AuthForm({ mode = 'login' }) {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background px-4">
-      <div className="w-full max-w-md bg-surface p-6 rounded-3xl shadow-xl text-white">
+    <div className="min-h-[65vh] flex items-center justify-center bg-background px-4">
+      <div className="w-full max-w-md movie-account-card bg-surface p-6 rounded-3xl shadow-xl text-white">
         <h2 className="text-2xl font-bold mb-4 text-center">
           {isLogin ? "Login to MyMovies" : "Create Your Account"}
         </h2>
@@ -65,7 +65,7 @@ export default function AuthForm({ mode = 'login' }) {
               placeholder="Full Name"
               value={formData.name}
               onChange={handleChange}
-              className="w-full p-3 bg-surface placeholder-gray-400 rounded-3xl text-white"
+              className="w-full p-3 movie-field"
               required
             />
           )}
@@ -75,7 +75,7 @@ export default function AuthForm({ mode = 'login' }) {
             placeholder="Email"
             value={formData.email}
             onChange={handleChange}
-            className="w-full p-3 rounded-3xl bg-surface placeholder-gray-400 text-white"
+            className="w-full p-3 movie-field"
             required
           />
           <input
@@ -84,13 +84,13 @@ export default function AuthForm({ mode = 'login' }) {
             placeholder="Password"
             value={formData.password}
             onChange={handleChange}
-            className="w-full p-3 rounded-3xl bg-surface placeholder-gray-400 text-white"
+            className="w-full p-3 movie-field"
             required
           />
 
           <button
             type="submit"
-            className="w-full bg-purple-600 hover:bg-purple-700 p-3 rounded-3xl font-semibold transition cursor-pointer"
+            className="movie-action movie-action-primary w-full"
           >
             {isLogin ? "Login" : "Register"}
           </button>
@@ -103,7 +103,7 @@ export default function AuthForm({ mode = 'login' }) {
         <div className="mt-4 text-center">
           <button
             onClick={toggleForm}
-            className="text-sm text-blue-400 hover:underline cursor-pointer"
+            className="movie-link cursor-pointer"
           >
             {isLogin
               ? "Don't have an account? Register"
