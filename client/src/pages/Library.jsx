@@ -102,19 +102,19 @@ const Library = () => {
 
         <form onSubmit={create} className="mb-6 flex flex-col sm:flex-row gap-2">
           <input
-            className="p-2 rounded-md border border-gray-300 text-black flex-1"
+            className="movie-field p-2 flex-1"
             value={name}
             onChange={e => setName(e.target.value)}
             placeholder="New list name"
           />
           <input
-            className="p-2 rounded-md border border-gray-300 text-black flex-1"
+            className="movie-field p-2 flex-1"
             value={description}
             onChange={e => setDescription(e.target.value)}
             placeholder="Description"
           />
           <button
-            className="bg-blue-500 px-4 py-2 rounded-md text-white w-full sm:w-auto"
+            className="movie-action movie-action-primary w-full sm:w-auto"
             type="submit"
           >
             Create
@@ -128,13 +128,13 @@ const Library = () => {
               <h3 className="text-lg">{list.name}</h3>
               <button
                 onClick={() => delList(list._id)}
-                className="text-sm bg-red-500 px-2"
+                className="movie-action"
               >
                 Delete
               </button>
             </div>
             {list.description && (
-              <p className="mb-2 text-sm text-gray-300">{list.description}</p>
+              <p className="mb-2 text-sm movie-muted">{list.description}</p>
             )}
             {list.movies.length === 0 && <p>No movies.</p>}
             <div className="flex overflow-x-auto gap-3 scrollbar-hide">
@@ -147,7 +147,7 @@ const Library = () => {
                   <select
                     value={m.status}
                     onChange={e => setStatus(list._id, m.tmdbId, e.target.value)}
-                    className="absolute bottom-1 left-1 text-black text-xs"
+                    className="movie-field absolute bottom-1 left-1 text-xs"
                   >
                     <option value="To Watch">To Watch</option>
                     <option value="Watching">Watching</option>

@@ -30,12 +30,12 @@ const Profile = () => {
     <div className="p-4 relative max-w-3xl mx-auto">
       <button
         onClick={logout}
-        className="bg-gradient-to-r from-purple-600 to-blue-500 text-white rounded-md px-4 py-2 mt-4 sm:absolute sm:right-4 sm:top-4"
+        className="movie-action mt-4 sm:absolute sm:right-4 sm:top-4"
       >
         Logout
       </button>
 
-      <div className="bg-surface p-6 rounded-3xl shadow-lg text-white grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="movie-account-card bg-surface p-6 rounded-3xl shadow-lg text-white grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-4">
           <AvatarPicker value={avatar} onChange={setAvatar} />
 
@@ -43,7 +43,7 @@ const Profile = () => {
             <div>
               <label className="text-lg font-medium">Name</label>
               <input
-                className="w-full p-2 text-black"
+                className="movie-field w-full p-2"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
               />
@@ -51,7 +51,7 @@ const Profile = () => {
             <div>
               <label className="text-lg font-medium">Email</label>
               <input
-                className="w-full p-2 text-black"
+                className="movie-field w-full p-2"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -59,8 +59,7 @@ const Profile = () => {
             <button
               type="submit"
               disabled={updating}
-              className="w-full py-2 rounded text-white"
-              style={{ backgroundColor: '#4f8bff', opacity: updating ? 0.5 : 1 }}
+              className="movie-action movie-action-primary w-full"
             >
               Update
             </button>
@@ -80,7 +79,7 @@ const Profile = () => {
           ) : (
             <ul className="space-y-2">
               {user.reviews.map((r) => (
-                <li key={r._id} className="border-b border-gray-700 pb-1">
+                <li key={r._id} className="border-b border-purple-950 pb-1">
                   {r.movieId}: {r.rating}/5 - {r.comment}
                 </li>
               ))}

@@ -6,7 +6,7 @@ const shine = keyframes`
 `;
 
 const Box = styled.div`
-  background: #374151;
+  background: var(--movie-surface);
   border-radius: 4px;
   width: 100%;
   height: ${props => props.height || '1rem'};
@@ -20,7 +20,7 @@ const Box = styled.div`
     height: 100%;
     width: 200px;
     background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
-    animation: ${shine} 1.2s infinite;
+    @media (prefers-reduced-motion: no-preference) { animation: ${shine} 1.2s infinite; }
   }
 `;
 

@@ -12,7 +12,7 @@ export default defineConfig({
         name: 'Movie Recommendation App',
         short_name: 'Movies',
         description: 'Browse and save your favourite movies',
-        theme_color: '#111827',
+        theme_color: '#09080d',
         icons: [
           {
             src: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADNElEQVR4nO3UMUprbRSG0Z2rnTNQiGCnASGtBqLOQBAyEhtnYeMInIRiNAl2CjaKkFGIWEhQ+Qt/gtzyvsWJsFZ3Nqd4i4ev1W63C/7Vn6YH8LsJiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICILGJA0+n07Oxs/nl6ejqdTqvq5ORkMBjM7+fn55ubmw3s44dFDGg2m21sbCwtLVVVq9VaX1+fzWZVNRwO9/f3v/9ZWVlZW1t7fn5uciiLGVBVPT4+bm9vV9XW1ta8kvv7+06ns7y8XFW9Xm80GjW4kG8LGtBkMun3+1XV7/fH4/H38fPz8+HhodvtVtXBwcHl5WWTE6mqRQ6o1+tV1c7Ozu3t7fx+dXW1t7dXVd1u9+7urql5zC1oQC8vL19fX6urq1X19vY2v49Go93d3U6n8/T09PHx0dxA/regAVXVeDw+Pj7++fxU1evr6/v7+2AwuLi4aGoYPy1uQNfX14eHhzc3N3/dh8Ph0dHRZDJpZBV/abXb7aY38Ist7gvEryAgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIi8h/IVm6KuVbmagAAAABJRU5ErkJggg==',

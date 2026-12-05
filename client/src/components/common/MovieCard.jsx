@@ -29,7 +29,7 @@ const MovieCard = ({ movie, onRemove, children }) => {
         <img
           src={`https://image.tmdb.org/t/p/w300${poster_path}`}
           alt={title}
-          className="w-full aspect-[2/3] object-cover rounded transition-transform group-hover:scale-105"
+          className="w-full aspect-[2/3] object-cover rounded motion-safe:transition-transform motion-safe:group-hover:scale-[1.04]"
         />
       </Link>
       <p className="mt-1 text-xs font-semibold text-center truncate">{title}</p>
