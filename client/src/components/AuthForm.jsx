@@ -1,5 +1,5 @@
 import { useState, useContext, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext.jsx';
 
 export default function AuthForm({ mode = 'login' }) {
@@ -13,6 +13,7 @@ export default function AuthForm({ mode = 'login' }) {
   const [message, setMessage] = useState('');
 
   const navigate = useNavigate();
+  const { state } = useLocation();
 
   const toggleForm = () => {
     setIsLogin(!isLogin);
@@ -33,7 +34,8 @@ export default function AuthForm({ mode = 'login' }) {
     if (isLogin) {
       success = await login(formData.email, formData.password);
       if (success) {
-        navigate('/profile');
+        const from = typeof state?.from === 'string' && /^\/movie\/\d+$/.test(state.from) ? state.from : '/profile';
+        navigate(from, { replace: true });
       } else {
         setMessage('Invalid email or password');
       }

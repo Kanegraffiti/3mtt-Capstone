@@ -15,14 +15,15 @@ Discover and save your favourite films with this simple movie recommendation app
 
 ## What this project does
 
-* Register and log in with a secure account
-* Browse, search and filter movies from the TMDB database
-* Save favourites and create watchlists
-* Rate and review titles
-* Mobile friendly interface
+* Browse trending films this week, popular releases and top rated titles without an account.
+* Explore by genre, search by title and share direct movie links.
+* Open a title to see its TMDB score and vote count, trailer when available, related films and TMDB member reviews.
+* Sign in to save favourites, build watchlists and post a separate MyMovies community review.
+* Use a small, clearly labelled preview catalogue if the live API is slow or unavailable. Preview titles do not show live rankings, ratings or reviews.
 
-The backend exposes a REST API using Express and stores data in MongoDB. The frontend is built with React and Tailwind CSS and communicates with the API using JWT authentication.
-Stretch ideas include social features, improved recommendations, movie trailers via the YouTube API and turning the app into a PWA.
+The React/Vite frontend is hosted on Vercel. Express on Render serves the movie API, with MongoDB for account features. The public catalogue does not need a MongoDB connection. The preview is bundled with the frontend; preview trailers and posters still require internet access.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ---
 
@@ -57,6 +58,8 @@ cd ../client && npm install
 npm --prefix server run dev     # backend on port 5000
 npm --prefix client run dev -- --host  # frontend on port 3000
 ```
+
+Use Node.js 22. Keep the TMDB key, MongoDB URI and JWT secret in the server environment only. On Vercel set the root directory to `client` and the public `VITE_API_URL` to the Render service origin.
 
 Open the printed Vite network URL in your browser to see the site. When you are ready for production, run `npm --prefix client run build` and deploy the `client/dist` folder to Vercel. The backend can be deployed to Render or another Node host.
 

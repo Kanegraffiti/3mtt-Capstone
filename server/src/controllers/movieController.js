@@ -1,83 +1,49 @@
-import fetch from 'node-fetch';
 import Watchlist from '../models/Watchlist.js';
 import Review from '../models/Review.js';
+import Recommendation from '../models/Recommendation.js';
+import {
+  MovieApiError, browseRequest, getMovieDetails, movieId, moviePage, searchRequest, tmdbRequest,
+} from '../services/tmdb.js';
 
-import Recommendation from "../models/Recommendation.js";
-const TMDB_BASE = 'https://api.themoviedb.org/3';
+export function sendMovieError(res, error) {
+  if (error instanceof MovieApiError) return res.status(error.status).json({ message: error.message });
+  return res.status(500).json({ message: 'Something went wrong while loading movie data.' });
+}
 
-export const searchMovies = async (req, res) => {
+async function sendPage(res, build) {
   try {
-    const { q, year, genre, sortBy, page = 1 } = req.query;
-    const params = new URLSearchParams({ api_key: process.env.TMDB_API_KEY });
-    if (q) params.append('query', q);
-    if (year) params.append('year', year);
-    if (genre) params.append('with_genres', genre);
-    if (sortBy) params.append('sort_by', sortBy);
-    params.append('page', page);
-
-    let endpoint = `${TMDB_BASE}/search/movie?${params}`;
-    // If no text query is provided, fall back to discover endpoint so
-    // searching by only genre or year still returns results
-    if (!q) {
-      endpoint = `${TMDB_BASE}/discover/movie?${params}`;
-    }
-
-    const response = await fetch(endpoint);
-    const data = await response.json();
-    res.json(data);
-  } catch (err) {
-    res.status(500).json({ message: err.message });
+    const { path, params } = build();
+    res.json(moviePage(await tmdbRequest(path, params)));
+  } catch (error) {
+    sendMovieError(res, error);
   }
-};
+}
 
-export const trendingMovies = async (req, res) => {
-  try {
-    const page = parseInt(req.query.page) || 1;
-    const query1 = new URLSearchParams({ api_key: process.env.TMDB_API_KEY, page });
-    const resp1 = await fetch(`${TMDB_BASE}/trending/movie/week?${query1}`);
-    const data1 = await resp1.json();
-    const query2 = new URLSearchParams({ api_key: process.env.TMDB_API_KEY, page: page + 1 });
-    const resp2 = await fetch(`${TMDB_BASE}/trending/movie/week?${query2}`);
-    const data2 = await resp2.json();
-    const results = [...(data1.results || []), ...(data2.results || [])].slice(0, 30);
-    res.json({ results });
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
-};
+export const searchMovies = (req, res) => sendPage(res, () => searchRequest(req.query));
+export const browseMovies = (req, res) => sendPage(res, () => browseRequest(req.query));
+export const trendingMovies = (req, res) => sendPage(res, () =>
+  browseRequest({ section: 'trending', page: req.query.page }));
 
 export const movieDetails = async (req, res) => {
   try {
-    const query = new URLSearchParams({ api_key: process.env.TMDB_API_KEY });
-    const response = await fetch(`${TMDB_BASE}/movie/${req.params.id}?${query}`);
-    const data = await response.json();
-    res.json(data);
-  } catch (err) {
-    res.status(500).json({ message: err.message });
+    res.json(await getMovieDetails(tmdbRequest, req.params.id));
+  } catch (error) {
+    sendMovieError(res, error);
   }
 };
 
-export const movieVideos = async (req, res) => {
-  try {
-    const query = new URLSearchParams({ api_key: process.env.TMDB_API_KEY });
-    const response = await fetch(`${TMDB_BASE}/movie/${req.params.id}/videos?${query}`);
-    const data = await response.json();
-    res.json(data);
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
-};
+function movieResource(resource) {
+  return async (req, res) => {
+    try {
+      res.json(await tmdbRequest(`/movie/${movieId(req.params.id)}/${resource}`));
+    } catch (error) {
+      sendMovieError(res, error);
+    }
+  };
+}
 
-export const movieProviders = async (req, res) => {
-  try {
-    const query = new URLSearchParams({ api_key: process.env.TMDB_API_KEY });
-    const response = await fetch(`${TMDB_BASE}/movie/${req.params.id}/watch/providers?${query}`);
-    const data = await response.json();
-    res.json(data);
-  } catch (err) {
-    res.status(500).json({ message: err.message });
-  }
-};
+export const movieVideos = movieResource('videos');
+export const movieProviders = movieResource('watch/providers');
 
 export const recommendedMovies = async (req, res) => {
   try {
@@ -92,10 +58,9 @@ export const recommendedMovies = async (req, res) => {
       return res.json({ results: [] });
     }
 
-    const query = new URLSearchParams({ api_key: process.env.TMDB_API_KEY });
     const responses = await Promise.all(
       uniqueIds.map(id =>
-        fetch(`${TMDB_BASE}/movie/${id}/recommendations?${query}`).then(r => r.json())
+        tmdbRequest(`/movie/${movieId(String(id))}/recommendations`)
       )
     );
 
@@ -111,7 +76,7 @@ export const recommendedMovies = async (req, res) => {
 
     res.json({ results: deduped });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendMovieError(res, err);
   }
 };
 
@@ -123,11 +88,10 @@ export const advancedRecommendations = async (req, res) => {
       await Recommendation.deleteMany({ user: req.user });
       return res.json({ results: [] });
     }
-    const query = new URLSearchParams({ api_key: process.env.TMDB_API_KEY });
     // fetch movie genres for each reviewed movie
     const reviewDetails = await Promise.all(
       reviews.map(r =>
-        fetch(`${TMDB_BASE}/movie/${r.movieId}?${query}`).then(resp => resp.json())
+        tmdbRequest(`/movie/${movieId(r.movieId)}`)
       )
     );
     const genreMap = {};
@@ -143,8 +107,7 @@ export const advancedRecommendations = async (req, res) => {
       const vals = genreMap[id];
       genreScores[id] = vals.reduce((a, b) => a + b, 0) / vals.length;
     });
-    const trendingRes = await fetch(`${TMDB_BASE}/trending/movie/week?${query}`);
-    const trending = await trendingRes.json();
+    const trending = await tmdbRequest('/trending/movie/week');
     const scored = (trending.results || []).map(m => {
       const scores = (m.genre_ids || []).map(g => genreScores[g] || 0);
       const score = scores.length ? scores.reduce((a,b) => a+b,0) / scores.length : 0;
@@ -162,6 +125,6 @@ export const advancedRecommendations = async (req, res) => {
     if (docs.length > 0) await Recommendation.insertMany(docs);
     res.json({ results: scored.slice(0, 10) });
   } catch (err) {
-    res.status(500).json({ message: err.message });
+    sendMovieError(res, err);
   }
 };
