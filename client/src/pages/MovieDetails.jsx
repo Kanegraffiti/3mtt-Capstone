@@ -58,11 +58,27 @@ function MovieControls({ movie }) {
   );
 }
 
+function ReviewDisclosure({ title, children }) {
+  const [opened, setOpened] = useState(false);
+  return (
+    <details className="movie-review-disclosure" onToggle={(event) => {
+      if (event.currentTarget.open) setOpened(true);
+    }}>
+      <summary>
+        <span>{title}</span>
+        <svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20" fill="none">
+          <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </summary>
+      {opened && <div className="movie-review-disclosure-body">{children}</div>}
+    </details>
+  );
+}
+
 function MemberReviews({ reviews, preview }) {
   const records = Array.isArray(reviews?.results) ? reviews.results : null;
   return (
-    <section className="movie-detail-section" aria-labelledby="member-reviews-title">
-      <h2 id="member-reviews-title">TMDB member reviews</h2>
+    <>
       {records?.length ? <ul className="movie-review-list">
         {records.slice(0, 6).map((review) => (
           <li key={review.id}>
@@ -75,7 +91,7 @@ function MemberReviews({ reviews, preview }) {
           </li>
         ))}
       </ul> : <p className="movie-muted">{records ? 'No TMDB members have reviewed this title yet.' : preview ? 'TMDB member reviews aren’t available in the preview.' : 'TMDB member reviews couldn’t be loaded.'}</p>}
-    </section>
+    </>
   );
 }
 
@@ -97,8 +113,7 @@ function CommunityReviews({ movieId }) {
   }, [movieId, revision]);
 
   return (
-    <section className="movie-detail-section" aria-labelledby="community-reviews-title">
-      <h2 id="community-reviews-title">MyMovies community</h2>
+    <>
       {community.status === 'loading' && <p className="movie-muted" role="status">Loading community reviews…</p>}
       {community.status === 'error' && <p className="movie-muted">Community reviews are temporarily unavailable.</p>}
       {community.status === 'ready' && (community.posts.length ? (
@@ -113,7 +128,7 @@ function CommunityReviews({ movieId }) {
       ) : <p className="movie-muted">No MyMovies reviews yet.</p>)}
       {user ? <ReviewForm movieId={movieId} onSuccess={() => setRevision((value) => value + 1)} />
         : <Link to="/login" state={{ from: `/movie/${movieId}` }} className="movie-link">Sign in to leave a review</Link>}
-    </section>
+    </>
   );
 }
 
@@ -173,14 +188,23 @@ function DetailsContent({ movie, preview, checking }) {
           </>
         ) : <p className="movie-muted">{movie.videos ? 'No trailer is listed for this title.' : preview ? 'No trailer is available in this preview.' : 'Trailer information couldn’t be loaded.'}</p>}
       </section>
-      <MemberReviews reviews={movie.reviews} preview={preview} />
       {recommendations.length > 0 && (
         <section className="movie-detail-section" aria-labelledby="movie-similar-title">
           <h2 id="movie-similar-title">More like this</h2>
           <div className="movie-grid">{recommendations.map((item) => <MovieTile key={item.id} movie={item} />)}</div>
         </section>
       )}
-      {!preview && <CommunityReviews movieId={movie.id} />}
+      <section className="movie-detail-section" aria-labelledby="movie-reviews-title">
+        <h2 id="movie-reviews-title">Reviews</h2>
+        <ReviewDisclosure title="TMDB member reviews">
+          <MemberReviews reviews={movie.reviews} preview={preview} />
+        </ReviewDisclosure>
+        {!preview && (
+          <ReviewDisclosure title="MyMovies community reviews">
+            <CommunityReviews movieId={movie.id} />
+          </ReviewDisclosure>
+        )}
+      </section>
     </>
   );
 }

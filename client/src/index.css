@@ -204,3 +204,23 @@ button, input, select, textarea { font: inherit; }
   from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+.movie-review-disclosure {
+  border: 1px solid var(--movie-line);
+  border-radius: .65rem;
+  background: var(--movie-surface);
+}
+.movie-review-disclosure + .movie-review-disclosure { margin-top: .55rem; }
+.movie-review-disclosure > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem;
+  padding: .75rem .95rem; min-height: 2.9rem; border-radius: inherit;
+  font-weight: 720; cursor: pointer; list-style: none;
+}
+.movie-review-disclosure > summary::-webkit-details-marker { display: none; }
+.movie-review-disclosure > summary:hover { color: var(--movie-accent); }
+.movie-review-disclosure > summary svg { color: var(--movie-accent); flex-shrink: 0; }
+.movie-review-disclosure[open] > summary svg { transform: rotate(180deg); }
+.movie-review-disclosure-body { padding: .05rem .95rem .85rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .movie-review-disclosure > summary svg { transition: transform 160ms var(--movie-ease); }
+}
