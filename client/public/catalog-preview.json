@@ -34,54 +34,6 @@
             "key": "Way9Dexny3w"
           }
         ]
-      },
-      "recommendations": {
-        "results": [
-          {
-            "id": 27205,
-            "title": "Inception",
-            "release_date": "2010",
-            "poster_path": "/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
-            "genre_ids": [
-              28,
-              878,
-              12
-            ]
-          },
-          {
-            "id": 157336,
-            "title": "Interstellar",
-            "release_date": "2014",
-            "poster_path": "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
-            "genre_ids": [
-              878,
-              12,
-              18
-            ]
-          },
-          {
-            "id": 545611,
-            "title": "Everything Everywhere All at Once",
-            "release_date": "2022",
-            "poster_path": "/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg",
-            "genre_ids": [
-              28,
-              35,
-              878,
-              18
-            ]
-          },
-          {
-            "id": 603,
-            "title": "The Matrix",
-            "release_date": "1999",
-            "poster_path": "/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
-            "genre_ids": [
-              28,
-              878
-            ]
-          }
-        ]
       }
     },
     {
@@ -118,55 +70,6 @@
             "key": "Rt2LHkSwdPQ"
           }
         ]
-      },
-      "recommendations": {
-        "results": [
-          {
-            "id": 693134,
-            "title": "Dune: Part Two",
-            "release_date": "2024",
-            "poster_path": "/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
-            "genre_ids": [
-              878,
-              12,
-              28
-            ]
-          },
-          {
-            "id": 545611,
-            "title": "Everything Everywhere All at Once",
-            "release_date": "2022",
-            "poster_path": "/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg",
-            "genre_ids": [
-              28,
-              35,
-              878,
-              18
-            ]
-          },
-          {
-            "id": 27205,
-            "title": "Inception",
-            "release_date": "2010",
-            "poster_path": "/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
-            "genre_ids": [
-              28,
-              878,
-              12
-            ]
-          },
-          {
-            "id": 105,
-            "title": "Back to the Future",
-            "release_date": "1985",
-            "poster_path": "/fNOH9f1aA7XRTzl1sAOx9iF553Q.jpg",
-            "genre_ids": [
-              12,
-              35,
-              878
-            ]
-          }
-        ]
       }
     },
     {
@@ -201,32 +104,6 @@
             "type": "Trailer",
             "official": true,
             "key": "fDUFP7EeXLE"
-          }
-        ]
-      },
-      "recommendations": {
-        "results": [
-          {
-            "id": 10193,
-            "title": "Toy Story 3",
-            "release_date": "2010",
-            "poster_path": "/AbbXspMOwdvwWZgVN0nabZq03Ec.jpg",
-            "genre_ids": [
-              16,
-              10751,
-              35
-            ]
-          },
-          {
-            "id": 120,
-            "title": "The Lord of the Rings: The Fellowship of the Ring",
-            "release_date": "2001",
-            "poster_path": "/6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
-            "genre_ids": [
-              12,
-              14,
-              28
-            ]
           }
         ]
       }
@@ -270,53 +147,6 @@
             "key": "wxN1T1uxQ2g"
           }
         ]
-      },
-      "recommendations": {
-        "results": [
-          {
-            "id": 693134,
-            "title": "Dune: Part Two",
-            "release_date": "2024",
-            "poster_path": "/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
-            "genre_ids": [
-              878,
-              12,
-              28
-            ]
-          },
-          {
-            "id": 157336,
-            "title": "Interstellar",
-            "release_date": "2014",
-            "poster_path": "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
-            "genre_ids": [
-              878,
-              12,
-              18
-            ]
-          },
-          {
-            "id": 27205,
-            "title": "Inception",
-            "release_date": "2010",
-            "poster_path": "/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
-            "genre_ids": [
-              28,
-              878,
-              12
-            ]
-          },
-          {
-            "id": 603,
-            "title": "The Matrix",
-            "release_date": "1999",
-            "poster_path": "/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
-            "genre_ids": [
-              28,
-              878
-            ]
-          }
-        ]
       }
     },
     {
@@ -348,54 +178,6 @@
             "key": "uYPbbksJxIg"
           }
         ]
-      },
-      "recommendations": {
-        "results": [
-          {
-            "id": 157336,
-            "title": "Interstellar",
-            "release_date": "2014",
-            "poster_path": "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
-            "genre_ids": [
-              878,
-              12,
-              18
-            ]
-          },
-          {
-            "id": 545611,
-            "title": "Everything Everywhere All at Once",
-            "release_date": "2022",
-            "poster_path": "/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg",
-            "genre_ids": [
-              28,
-              35,
-              878,
-              18
-            ]
-          },
-          {
-            "id": 346,
-            "title": "Parasite",
-            "release_date": "2019",
-            "poster_path": "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
-            "genre_ids": [
-              35,
-              53,
-              18
-            ]
-          },
-          {
-            "id": 550,
-            "title": "Fight Club",
-            "release_date": "1999",
-            "poster_path": "/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",
-            "genre_ids": [
-              18,
-              53
-            ]
-          }
-        ]
       }
     },
     {
@@ -425,54 +207,6 @@
       ],
       "videos": {
         "results": []
-      },
-      "recommendations": {
-        "results": [
-          {
-            "id": 693134,
-            "title": "Dune: Part Two",
-            "release_date": "2024",
-            "poster_path": "/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
-            "genre_ids": [
-              878,
-              12,
-              28
-            ]
-          },
-          {
-            "id": 157336,
-            "title": "Interstellar",
-            "release_date": "2014",
-            "poster_path": "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
-            "genre_ids": [
-              878,
-              12,
-              18
-            ]
-          },
-          {
-            "id": 545611,
-            "title": "Everything Everywhere All at Once",
-            "release_date": "2022",
-            "poster_path": "/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg",
-            "genre_ids": [
-              28,
-              35,
-              878,
-              18
-            ]
-          },
-          {
-            "id": 603,
-            "title": "The Matrix",
-            "release_date": "1999",
-            "poster_path": "/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
-            "genre_ids": [
-              28,
-              878
-            ]
-          }
-        ]
       }
     },
     {
@@ -497,55 +231,6 @@
       ],
       "videos": {
         "results": []
-      },
-      "recommendations": {
-        "results": [
-          {
-            "id": 693134,
-            "title": "Dune: Part Two",
-            "release_date": "2024",
-            "poster_path": "/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
-            "genre_ids": [
-              878,
-              12,
-              28
-            ]
-          },
-          {
-            "id": 545611,
-            "title": "Everything Everywhere All at Once",
-            "release_date": "2022",
-            "poster_path": "/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg",
-            "genre_ids": [
-              28,
-              35,
-              878,
-              18
-            ]
-          },
-          {
-            "id": 27205,
-            "title": "Inception",
-            "release_date": "2010",
-            "poster_path": "/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
-            "genre_ids": [
-              28,
-              878,
-              12
-            ]
-          },
-          {
-            "id": 157336,
-            "title": "Interstellar",
-            "release_date": "2014",
-            "poster_path": "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
-            "genre_ids": [
-              878,
-              12,
-              18
-            ]
-          }
-        ]
       }
     },
     {
@@ -575,53 +260,6 @@
       ],
       "videos": {
         "results": []
-      },
-      "recommendations": {
-        "results": [
-          {
-            "id": 545611,
-            "title": "Everything Everywhere All at Once",
-            "release_date": "2022",
-            "poster_path": "/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg",
-            "genre_ids": [
-              28,
-              35,
-              878,
-              18
-            ]
-          },
-          {
-            "id": 550,
-            "title": "Fight Club",
-            "release_date": "1999",
-            "poster_path": "/pB8BM7pdSp6B6Ih7QZ4DrQ3PmJK.jpg",
-            "genre_ids": [
-              18,
-              53
-            ]
-          },
-          {
-            "id": 157336,
-            "title": "Interstellar",
-            "release_date": "2014",
-            "poster_path": "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
-            "genre_ids": [
-              878,
-              12,
-              18
-            ]
-          },
-          {
-            "id": 872585,
-            "title": "Oppenheimer",
-            "release_date": "2023",
-            "poster_path": "/ptpr0kGAckfQkJeJIt8st5dglvd.jpg",
-            "genre_ids": [
-              18,
-              36
-            ]
-          }
-        ]
       }
     },
     {
@@ -651,55 +289,6 @@
       ],
       "videos": {
         "results": []
-      },
-      "recommendations": {
-        "results": [
-          {
-            "id": 693134,
-            "title": "Dune: Part Two",
-            "release_date": "2024",
-            "poster_path": "/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
-            "genre_ids": [
-              878,
-              12,
-              28
-            ]
-          },
-          {
-            "id": 157336,
-            "title": "Interstellar",
-            "release_date": "2014",
-            "poster_path": "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
-            "genre_ids": [
-              878,
-              12,
-              18
-            ]
-          },
-          {
-            "id": 545611,
-            "title": "Everything Everywhere All at Once",
-            "release_date": "2022",
-            "poster_path": "/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg",
-            "genre_ids": [
-              28,
-              35,
-              878,
-              18
-            ]
-          },
-          {
-            "id": 27205,
-            "title": "Inception",
-            "release_date": "2010",
-            "poster_path": "/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
-            "genre_ids": [
-              28,
-              878,
-              12
-            ]
-          }
-        ]
       }
     },
     {
@@ -729,54 +318,6 @@
       ],
       "videos": {
         "results": []
-      },
-      "recommendations": {
-        "results": [
-          {
-            "id": 693134,
-            "title": "Dune: Part Two",
-            "release_date": "2024",
-            "poster_path": "/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",
-            "genre_ids": [
-              878,
-              12,
-              28
-            ]
-          },
-          {
-            "id": 27205,
-            "title": "Inception",
-            "release_date": "2010",
-            "poster_path": "/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
-            "genre_ids": [
-              28,
-              878,
-              12
-            ]
-          },
-          {
-            "id": 157336,
-            "title": "Interstellar",
-            "release_date": "2014",
-            "poster_path": "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
-            "genre_ids": [
-              878,
-              12,
-              18
-            ]
-          },
-          {
-            "id": 129,
-            "title": "Spirited Away",
-            "release_date": "2001",
-            "poster_path": "/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
-            "genre_ids": [
-              16,
-              14,
-              10751
-            ]
-          }
-        ]
       }
     },
     {
@@ -806,55 +347,6 @@
       ],
       "videos": {
         "results": []
-      },
-      "recommendations": {
-        "results": [
-          {
-            "id": 129,
-            "title": "Spirited Away",
-            "release_date": "2001",
-            "poster_path": "/39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
-            "genre_ids": [
-              16,
-              14,
-              10751
-            ]
-          },
-          {
-            "id": 545611,
-            "title": "Everything Everywhere All at Once",
-            "release_date": "2022",
-            "poster_path": "/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg",
-            "genre_ids": [
-              28,
-              35,
-              878,
-              18
-            ]
-          },
-          {
-            "id": 346,
-            "title": "Parasite",
-            "release_date": "2019",
-            "poster_path": "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
-            "genre_ids": [
-              35,
-              53,
-              18
-            ]
-          },
-          {
-            "id": 105,
-            "title": "Back to the Future",
-            "release_date": "1985",
-            "poster_path": "/fNOH9f1aA7XRTzl1sAOx9iF553Q.jpg",
-            "genre_ids": [
-              12,
-              35,
-              878
-            ]
-          }
-        ]
       }
     },
     {
@@ -879,54 +371,6 @@
       ],
       "videos": {
         "results": []
-      },
-      "recommendations": {
-        "results": [
-          {
-            "id": 346,
-            "title": "Parasite",
-            "release_date": "2019",
-            "poster_path": "/7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
-            "genre_ids": [
-              35,
-              53,
-              18
-            ]
-          },
-          {
-            "id": 157336,
-            "title": "Interstellar",
-            "release_date": "2014",
-            "poster_path": "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
-            "genre_ids": [
-              878,
-              12,
-              18
-            ]
-          },
-          {
-            "id": 545611,
-            "title": "Everything Everywhere All at Once",
-            "release_date": "2022",
-            "poster_path": "/w3LxiVYdWWRvEVdn5RYq6jIqkb1.jpg",
-            "genre_ids": [
-              28,
-              35,
-              878,
-              18
-            ]
-          },
-          {
-            "id": 872585,
-            "title": "Oppenheimer",
-            "release_date": "2023",
-            "poster_path": "/ptpr0kGAckfQkJeJIt8st5dglvd.jpg",
-            "genre_ids": [
-              18,
-              36
-            ]
-          }
-        ]
       }
     }
   ]
