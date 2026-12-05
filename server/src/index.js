@@ -10,20 +10,21 @@ import movieRoutes from './routes/movies.js';
 import watchlistRoutes from './routes/watchlist.js';
 import reviewRoutes from './routes/reviews.js';
 import favoriteRoutes from './routes/favorites.js';
+import { requireDatabase } from './middleware/database.js';
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.use('/auth', authRoutes);
-app.use('/users', userRoutes);
+app.get('/health', (_req, res) => res.json({ status: 'ok' }));
+app.use('/auth', requireDatabase, authRoutes);
+app.use('/users', requireDatabase, userRoutes);
 app.use('/movies', movieRoutes);
-app.use('/watchlist', watchlistRoutes);
+app.use('/watchlist', requireDatabase, watchlistRoutes);
 app.use('/reviews', reviewRoutes);
-app.use('/favorites', favoriteRoutes);
+app.use('/favorites', requireDatabase, favoriteRoutes);
 
 const PORT = process.env.PORT || 5000;
-connectDB(process.env.MONGO_URI)
-  .then(() => {
-    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-  })
-  .catch(() => process.exit(1));
+const server = app.listen(Number(PORT), () => {
+  console.log(`Server running on port ${server.address().port}`);
+});
+void connectDB(process.env.MONGO_URI);

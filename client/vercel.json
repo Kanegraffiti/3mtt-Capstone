@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/movie/:id", "destination": "/index.html" },
+    { "source": "/list/:id", "destination": "/index.html" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/register", "destination": "/index.html" },
+    { "source": "/profile", "destination": "/index.html" },
+    { "source": "/library", "destination": "/index.html" }
+  ]
+}

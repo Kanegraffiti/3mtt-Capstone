@@ -2,54 +2,48 @@ import { useState, useContext } from 'react';
 import { api } from '../../api.js';
 import { AuthContext } from '../../context/AuthContext.jsx';
 
-const ReviewForm = ({ movieId, onSuccess }) => {
+export default function ReviewForm({ movieId, onSuccess }) {
   const { user } = useContext(AuthContext);
   const [comment, setComment] = useState('');
   const [rating, setRating] = useState(5);
-
+  const [feedback, setFeedback] = useState('');
+  const [saving, setSaving] = useState(false);
   if (!user) return null;
 
-  const submit = async (e) => {
-    e.preventDefault();
-    const token = localStorage.getItem('token');
+  async function submit(event) {
+    event.preventDefault();
+    if (!comment.trim() || saving) return;
+    setFeedback('');
+    setSaving(true);
     try {
-      await api.post(
-        `reviews/${movieId}`,
-        { comment, rating },
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
+      await api.post(`reviews/${movieId}`, { comment: comment.trim(), rating },
+        { headers: { Authorization: `Bearer ${localStorage.getItem('token')}` } });
       setComment('');
       setRating(5);
-      onSuccess && onSuccess();
-    } catch (err) {
-      console.error('Add review failed:', err);
+      setFeedback('Review posted.');
+      onSuccess?.();
+    } catch {
+      setFeedback('Couldn’t post your review. Please try again.');
+    } finally {
+      setSaving(false);
     }
-  };
+  }
 
   return (
-    <form onSubmit={submit} className="space-y-2">
-      <textarea
-        className="w-full p-2 text-black"
-        value={comment}
-        onChange={(e) => setComment(e.target.value)}
-        placeholder="Your review"
-      />
-      <select
-        className="p-1 text-black"
-        value={rating}
-        onChange={(e) => setRating(Number(e.target.value))}
-      >
-        {[1, 2, 3, 4, 5].map((n) => (
-          <option key={n} value={n}>
-            {n}
-          </option>
-        ))}
-      </select>
-      <button className="bg-brand text-white px-2 py-1" type="submit">
-        Submit
-      </button>
+    <form onSubmit={submit} className="movie-review-form">
+      <label htmlFor="movie-review-comment">Your review</label>
+      <textarea id="movie-review-comment" rows="3" value={comment} maxLength={1000} required
+        onChange={(event) => setComment(event.target.value)} />
+      <div>
+        <label htmlFor="movie-review-rating">Rating out of 5</label>
+        <select id="movie-review-rating" value={rating} onChange={(event) => setRating(Number(event.target.value))}>
+          {[5, 4, 3, 2, 1].map((value) => <option key={value} value={value}>{value}</option>)}
+        </select>
+        <button disabled={saving || !comment.trim()} className="movie-action movie-action-primary" type="submit">
+          {saving ? 'Posting…' : 'Post review'}
+        </button>
+      </div>
+      {feedback && <p role="status">{feedback}</p>}
     </form>
   );
-};
-
-export default ReviewForm;
+}
