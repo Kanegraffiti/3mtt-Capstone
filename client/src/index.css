@@ -224,3 +224,16 @@ button, input, select, textarea { font: inherit; }
 @media (prefers-reduced-motion: no-preference) {
   .movie-review-disclosure > summary svg { transition: transform 160ms var(--movie-ease); }
 }
+
+.movie-footer-byline { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; }
+.movie-footer-byline a { display: inline-flex; align-items: center; min-height: 28px; }
+.movie-footer .movie-maker-credit { gap: .45rem; color: var(--movie-accent); text-decoration: none; }
+.movie-footer .movie-maker-credit:is(:hover, :focus-visible) { color: var(--movie-text); text-decoration: underline; }
+.movie-maker-mark {
+  flex: none;
+  width: .90rem;
+  height: .94rem;
+  background-color: currentColor;
+  -webkit-mask: url('/kanegraffiti-mark.png') center / contain no-repeat;
+  mask: url('/kanegraffiti-mark.png') center / contain no-repeat;
+}
