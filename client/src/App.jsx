@@ -41,7 +41,13 @@ function App() {
       </div>
       <footer className="movie-footer">
         <div className="movie-shell movie-footer-inner">
-          <a href="https://github.com/Kanegraffiti/3mtt-Capstone" target="_blank" rel="noreferrer">Built by Kelechi Nwankwo</a>
+          <div className="movie-footer-byline">
+            <a className="movie-maker-credit" href="https://kelechiannabellenwankwo.com/">
+              <span className="movie-maker-mark" aria-hidden="true" />
+              <span>Made with love by Kanegraffiti</span>
+            </a>
+            <a href="https://github.com/Kanegraffiti/3mtt-Capstone" target="_blank" rel="noreferrer">Source code</a>
+          </div>
           <div className="movie-credit">
             <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">
               <img src="/tmdb-logo.svg" alt="The Movie Database" width="54" height="24" />
