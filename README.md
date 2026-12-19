@@ -65,13 +65,19 @@ Open the printed Vite network URL in your browser to see the site. When you are 
 
 ---
 
-## Mobile and Tablet UI Screenshots
+## MyMovies in action
 
-Mobile
-<img src="docs/screenshots/Mobile Collage.png" alt="Mobile" style="border-radius: 12px;" />
+### Desktop: Discover movies
 
-Tablet
-<img src="docs/screenshots/Tablet Collage.png" alt="Tablet" style="border-radius: 12px;" />
+![MyMovies on desktop showing the search bar, genre filters, featured film and movie catalogue](docs/screenshots/desktop-discovery.webp)
+
+### Tablet: Browse by genre
+
+![MyMovies on tablet with Science fiction selected and a grid of matching films](docs/screenshots/tablet-genres.webp)
+
+### Phone: Open a movie
+
+<img src="docs/screenshots/phone-movie-details.webp" alt="Dune: Part Two in the MyMovies phone layout, showing its poster, synopsis, trailer controls, related films and collapsible reviews" width="390" />
 
 ---
 
